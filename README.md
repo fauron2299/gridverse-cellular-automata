@@ -1,34 +1,49 @@
 # Gridverse
 
-[简体中文](README.zh-CN.md) · [Simulation rules](RULES.en.md) · Fauron · v0.1.0 · [MIT-0](LICENSE)
+[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/fauron2299/gridverse-cellular-automata/archive/refs/heads/main.zip) · [Rules](RULES.en.md) · [Experiment results](experiments/RESULTS.md) · [MIT-0](LICENSE)
 
-**What patterns emerge when digital creatures all follow the same rules and can do just three things?**
+Fauron · v0.1.0
 
-Gridverse is a cellular automaton that runs in your browser. Each dot on the grid is a digital creature.
+**What happens when every creature has just three choices?** Rest, eat, or move. In Gridverse, each step leaves a little matter behind. A creature can eat it again without taking a single step back.
 
-## How the current version works
+Gridverse is an offline cellular automata simulator for artificial life. Each dot is a creature. All follow the same rules, and none can tell who left the matter they find.
 
-**Energy and stored matter are tracked separately.** Each turn, all creatures make their decisions based on the same starting grid. Each creature takes one action.
+## Three actions, two separate resources
 
-- **Rest.** Stay put, regain energy, and recover from fatigue. Stored matter stays the same.
-- **Consume.** Spend energy to eat matter from a neighboring cell and add it to the creature’s own supply.
-- **Emit and move.** Each step costs energy. The creature must also leave some of its stored matter in the cell it just vacated.
+Each creature picks one action based on the grid at the start of the turn. Energy and stored matter are separate. These are the default rules.
 
-**Does a creature have to move back to eat what it left behind?** Watch the blue square after its first move. On the next turn it stays put and takes back the two yellow units. Its energy keeps falling.
+| Action | Energy | Stored matter |
+| --- | --- | --- |
+| Rest | Recover up to 2 and reduce fatigue | No change |
+| Consume | Spend 2 | Take up to 5 units from a neighboring cell |
+| Emit and move | Spend 3 | Leave 2 units in the cell just vacated |
 
-![Preset A. The creature steps northwest. Its stored matter falls from 50 to 48 and returns to 50. Energy drops from 60 to 57 to 55.](docs/one-agent.gif)
+## Try two steps
 
-**How does it decide?** With the default rules, a creature rests if energy falls below 5 or fatigue reaches 70. Otherwise, if it holds at least 70 units of matter, it tries to move first. Next it tries to eat if food is nearby, or move if there is none. If it cannot act or loses a contest for a cell, it rests.
+Extract the ZIP and open **`index.html`** in a browser. No installation or server is needed. The simulation starts with a population. Select **A · Single agent**, click **Generate**, then click **Step** twice.
 
-Creatures can’t tell who left the matter they eat. In one 13,500-generation run of **C · Random population** with the default settings, **about 90% of all released matter went back to the creature that released it.**
+Under **Matter**, watch **Held** and **Free**. The total stays at 50.
 
-![Preset C. The full population of 100 appears on the left. The right panel enlarges the outlined area and traces agent 65 in green. Yellow marks free matter.](docs/population.gif)
+1. The blue square moves up and left. It leaves 2 units behind in yellow.
+2. The square stays put and eats those 2 units from the neighboring cell. Stored matter is back to 50, but energy has fallen from 60 to 55.
 
-The right panel follows the area outlined in green on the left. The trail shows where agent 65 has moved. **M** is its stored matter. Both animations use data from the engine. **G** is the generation.
+![Preset A. The creature moves once and eats without moving back. Stored matter goes from 50 to 48 to 50 and energy from 60 to 57 to 55.](docs/one-agent.gif)
 
-Extract the project and open [index.html](index.html) in a browser to run it offline. It starts with the population. To replay the first animation, choose **A · Single agent**, click **Generate**, then **Step** twice. **B · Pair exchange** shows [matter passing between two creatures](docs/exchange.svg).
+Choose **B · Pair exchange** and click **Generate** to see [a second creature eat the deposit](docs/exchange.svg).
 
-[Reproduce the experiment and check the counts](experiments/RESULTS.md) · Run `node experiments/reproduce.js` from the project folder with Node.js 20 or later. Look for `self.byOutput`. The browser shows totals. The script also tracks who left each deposit.
+## What changes in a crowd?
+
+Select **C · Random population** and click **Generate**. In the animation, follow the green box on the left. The right side magnifies that area and traces creature 65. Yellow marks free matter. **M** is stored matter and **G** is the generation. Both animations use recorded simulation data.
+
+![Preset C. The full 64 × 64 grid contains 100 creatures. The close-up follows creature 65 through the first 22 generations.](docs/population.gif)
+
+In one run of 13,500 generations, **about 90% of the matter released was eaten by the creature that left it**. This can happen without recognizing a deposit or retracing a path.
+
+**Change one rule.** By default, a creature rests when energy drops below 5 or fatigue reaches 70. Otherwise it tries to move first if it has at least 70 units of matter. Below that threshold it tries to eat nearby matter, or move if there is none. If it cannot act or loses a contest for a cell, it rests.
+
+What if creatures try moving sooner? In **Rules**, lower **Priority threshold** from 70 to 20. Choose **On reset**, click **Apply settings**, then **Reset**. Keep the same seed and compare the trails.
+
+[Reproduce both runs and compare the counts](experiments/RESULTS.md) · The browser shows totals. The Node.js script also tracks who left each deposit and reports the share recovered as `self.byOutput`.
 
 ## Rules you can change
 
@@ -50,4 +65,4 @@ You can extend the rules yourself or ask an AI coding assistant to modify a loca
 | Physics | Let matter diffuse into nearby cells, or add attraction, repulsion, and resistance to movement. |
 | Rule evolution | Let action parameters change over generations and let rules combine, pass to offspring, or die out. |
 
-[Grid and initial state](src/world.js) · [Perception and decisions](src/rules.js) · [Conflict resolution](src/resolver.js) · [Turn updates](src/engine.js)
+[Grid and initial state](src/world.js) · [Action priorities](src/rules.js#L61-L85) · [Movement and deposits](src/resolver.js#L52-L58) · [Turn updates](src/engine.js) · [Recovery measures](experiments/reproduce.js#L74-L78)
