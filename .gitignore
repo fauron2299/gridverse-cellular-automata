@@ -5,6 +5,7 @@
 !/index.html
 !/package.json
 !/LICENSE
+!/CLAUDE.md
 !/README.md
 !/README.zh-CN.md
 !/RULES.md
@@ -19,5 +20,9 @@
 !/docs/
 !/docs/mark.svg
 !/docs/exchange.svg
+!/docs/one-agent.gif
+!/docs/population.gif
 !/experiments/
 !/experiments/default-config.json
+!/experiments/reproduce.js
+!/experiments/RESULTS.md

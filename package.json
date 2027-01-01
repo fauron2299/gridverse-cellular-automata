@@ -4,8 +4,9 @@
   "private": true,
   "description": "Offline cellular automata lab with reproducible experiments, agent inspection and matter tracking.",
   "author": "Fauron",
+  "license": "MIT-0",
   "scripts": {
-    "test": "node --test tests/engine.test.js tests/conservation.test.js tests/determinism.test.js tests/exchange.test.js",
+    "test": "node --test tests/engine.test.js tests/conservation.test.js tests/determinism.test.js tests/exchange.test.js tests/reproduce.test.js",
     "test:ui": "node tests/interface.test.js"
   },
   "engines": {
