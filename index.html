@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>格域 · 元胞演化实验台</title>
+    <meta name="description" content="Explore a reproducible cellular automata simulation offline. Inspect agents, trace matter and replay local interactions." />
+    <link rel="icon" href="docs/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>格域 <b>CELLULAR LAB</b>
+      </div>
+      <div class="topright">
+        <span class="local"><i></i> 本地实验环境</span><span class="version">v0.1.0</span><button type="button" id="language">English</button
+        ><button id="files" data-icon="archive">实验存档</button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav aria-label="实验导航">
+        <button class="nav active" data-page="home" data-icon="grid">观测</button
+        ><button class="nav" data-page="params" data-icon="tune">参数</button
+        ><button class="nav" data-page="tools" data-icon="brush">工具</button
+        ><button class="nav" data-page="logs" data-icon="list">记录</button
+        ><a class="nav docs" href="RULES.md" target="_blank" title="打开本地规则文档" data-icon="book"
+          >规则</a
+        >
+      </nav>
+      <main>
+        <div class="heading">
+          <div>
+            <div class="eyebrow"><i></i><span id="experimentMeta"></span></div>
+            <h1>演化观测台</h1>
+          </div>
+          <div class="headtools">
+            <select id="preset" aria-label="实验预设"></select
+            ><button id="generate" data-icon="shuffle">生成世界</button>
+          </div>
+        </div>
+        <div id="metrics" class="metrics"></div>
+        <div class="work">
+          <section class="panel worldpanel" id="worldpanel">
+            <div class="panelhead">
+              <h2><span data-icon="grid"></span>世界视图</h2>
+              <div class="headtools">
+                <span class="badge" id="status">已暂停</span
+                ><select aria-label="观察图层" id="layer"></select>
+              </div>
+            </div>
+            <div class="viewport" id="viewport">
+              <canvas id="world" aria-label="世界网格，点击选择生物，拖动平移"></canvas>
+              <div class="viewlabel"><i></i><span id="viewmeta"></span></div>
+              <div class="viewtools">
+                <button id="minus" aria-label="缩小">−</button
+                ><button id="fit" title="适配全图">100%</button
+                ><button id="plus" aria-label="放大">＋</button
+                ><button id="full" data-icon="expand" aria-label="全屏"></button>
+              </div>
+              <div id="pairBalance" hidden></div>
+              <div id="pointer">X — &nbsp; Y —</div>
+            </div>
+            <div class="legend">
+              <span><i class="bio"></i>生物</span><span><i class="food"></i>游离物质</span
+              ><span><i class="eat"></i>吞噬</span><span><i class="rest"></i>休息</span
+              ><span><i class="emit"></i>输出</span
+              ><button id="toolBtn" data-icon="brush">手动工具</button>
+            </div>
+            <div class="transport">
+              <button id="play" class="primary" data-icon="play">开始</button
+              ><button id="step" data-icon="step">单步</button>
+              <div class="steps">
+                <button data-step="10">+10</button><button data-step="100">+100</button
+                ><button data-step="1000">+1000</button>
+              </div>
+              <select aria-label="演化速度" id="speed">
+                <option value="1">1 代/s</option>
+                <option value="5">5 代/s</option>
+                <option value="10" selected>10 代/s</option>
+                <option value="30">30 代/s</option>
+                <option value="60">60 代/s</option>
+                <option value="0">最大速度</option></select
+              ><button id="reset" data-icon="reset" title="回到初始状态">重置</button>
+            </div>
+          </section>
+          <aside class="panel inspect">
+            <div class="panelhead">
+              <h2><span data-icon="focus"></span>个体观察器</h2>
+              <button
+                id="popInspector"
+                aria-label="独立观察窗口"
+                title="打开独立观察窗口"
+                data-icon="expand"
+              ></button>
+            </div>
+            <div id="inspector"></div>
+          </aside>
+        </div>
+        <section class="panel trend">
+          <div class="panelhead">
+            <h2><span data-icon="chart"></span>演化统计</h2>
+            <div class="headtools">
+              <span class="micro" id="chartRange"></span
+              ><select aria-label="曲线分组" id="chartGroup">
+                <option value="matter">物质分布</option>
+                <option value="energy">能量与疲劳</option>
+                <option value="action">行为计数</option>
+                <option value="conflict">竞争事件</option>
+              </select>
+            </div>
+          </div>
+          <div id="chartLegend" class="chartlegend"></div>
+          <canvas id="chart"></canvas>
+          <div id="extra" class="extra"></div>
+        </section>
+        <footer><span>格域 / 电子生物局部交互实验平台</span><span>规则版本 0.1.0</span></footer>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <div class="panelhead">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="fault" hidden></div>
+    <input id="import" type="file" accept=".json,application/json" hidden />
+    <script src="src/random.js"></script>
+    <script src="src/i18n.js"></script>
+    <script src="src/world.js"></script>
+    <script src="src/rules.js"></script>
+    <script src="src/resolver.js"></script>
+    <script src="src/statistics.js"></script>
+    <script src="src/engine.js"></script>
+    <script src="src/persistence.js"></script>
+    <script src="src/renderer.js"></script>
+    <script src="src/inspector.js"></script>
+    <script src="src/controls.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

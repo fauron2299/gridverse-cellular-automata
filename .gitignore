@@ -1,0 +1,23 @@
+# Keep the public tree limited to source and explicitly selected assets.
+*
+!/.gitignore
+!/.gitattributes
+!/index.html
+!/package.json
+!/LICENSE
+!/README.md
+!/README.zh-CN.md
+!/RULES.md
+!/RULES.en.md
+!/src/
+!/src/*.js
+!/styles/
+!/styles/main.css
+!/tests/
+!/tests/*.test.js
+!/tests/support.js
+!/docs/
+!/docs/mark.svg
+!/docs/exchange.svg
+!/experiments/
+!/experiments/default-config.json

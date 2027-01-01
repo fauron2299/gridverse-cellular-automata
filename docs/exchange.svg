@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1052 400" width="1052" height="400" font-family="system-ui,sans-serif" text-anchor="middle">
+  <title id="title">Gridverse · Pair exchange</title>
+  <desc id="description">A1 moves northwest and releases two units at its origin. A2 collects the two units in the next generation. The total is conserved.</desc>
+  <rect width="1052" height="400" rx="20" fill="#0b1119"/>
+  <text x="30" y="48" text-anchor="start" font-size="25" font-weight="bold" fill="#e5f0f9">Gridverse <tspan fill="#a2b7c9" font-weight="400"> / Pair exchange</tspan></text>
+  <text x="1021" y="47" text-anchor="end" font-size="18" font-weight="600" fill="#79e1bf">70 units · 64 × 64 · Seed 20261128</text>
+  <g transform="translate(24,76)">
+    <rect width="320" height="292" rx="16" fill="#131e28" stroke="#304354"/>
+    <text x="22" y="34" text-anchor="start" font-size="18" font-weight="bold" fill="#eef7fe">Start</text>
+    <text x="297" y="34" text-anchor="end" font-size="15" fill="#98afc4">G0</text>
+    <rect x="20" y="52" width="280" height="176" rx="8" fill="#0b151f"/>
+    <path d="M20 66H300 M20 140H300 M20 214H300 M86 52V228 M160 52V228 M234 52V228" stroke="#263747"/>
+    <g transform="translate(123,177)">
+      <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#83bbfa"/>
+      <text y="-7" font-size="13" font-weight="bold" fill="#0b1922">A2</text>
+      <text y="21" font-size="25" font-weight="bold" fill="#0b1922">0</text>
+    </g>
+    <g transform="translate(197,177)">
+      <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#83bbfa"/>
+      <text y="-7" font-size="13" font-weight="bold" fill="#0b1922">A1</text>
+      <text y="21" font-size="25" font-weight="bold" fill="#0b1922">70</text>
+    </g>
+
+    <text x="22" y="266" text-anchor="start" font-size="16" fill="#b7c9db">Held  70</text>
+    <text x="297" y="266" text-anchor="end" font-size="16" fill="#b7c9db">Free  0</text>
+  </g>
+  <g transform="translate(366,76)">
+    <rect width="320" height="292" rx="16" fill="#131e28" stroke="#304354"/>
+    <text x="22" y="34" text-anchor="start" font-size="18" font-weight="bold" fill="#eef7fe">Release</text>
+    <text x="297" y="34" text-anchor="end" font-size="15" fill="#98afc4">G1</text>
+    <rect x="20" y="52" width="280" height="176" rx="8" fill="#0b151f"/>
+    <path d="M20 66H300 M20 140H300 M20 214H300 M86 52V228 M160 52V228 M234 52V228" stroke="#263747"/>
+    <g transform="translate(123,177)">
+      <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#83bbfa"/>
+      <text y="-7" font-size="13" font-weight="bold" fill="#0b1922">A2</text>
+      <text y="21" font-size="25" font-weight="bold" fill="#0b1922">0</text>
+    </g>
+    <g transform="translate(123,103)">
+      <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#83bbfa"/>
+      <text y="-7" font-size="13" font-weight="bold" fill="#0b1922">A1</text>
+      <text y="21" font-size="25" font-weight="bold" fill="#0b1922">68</text>
+    </g>
+    <circle cx="197" cy="177" r="26" fill="#f2bf61"/><text x="197" y="185" font-size="24" font-weight="bold" fill="#281e08">2</text>
+    <text x="22" y="266" text-anchor="start" font-size="16" fill="#b7c9db">Held  68</text>
+    <text x="297" y="266" text-anchor="end" font-size="16" fill="#f2bf61">Free  2</text>
+  </g>
+  <g transform="translate(708,76)">
+    <rect width="320" height="292" rx="16" fill="#131e28" stroke="#304354"/>
+    <text x="22" y="34" text-anchor="start" font-size="18" font-weight="bold" fill="#eef7fe">Collect</text>
+    <text x="297" y="34" text-anchor="end" font-size="15" fill="#98afc4">G2</text>
+    <rect x="20" y="52" width="280" height="176" rx="8" fill="#0b151f"/>
+    <path d="M20 66H300 M20 140H300 M20 214H300 M86 52V228 M160 52V228 M234 52V228" stroke="#263747"/>
+    <g transform="translate(123,177)">
+      <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#79e1bf"/>
+      <text y="-7" font-size="13" font-weight="bold" fill="#0b1922">A2</text>
+      <text y="21" font-size="25" font-weight="bold" fill="#0b1922">2</text>
+    </g>
+    <g transform="translate(123,103)">
+      <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#83bbfa"/>
+      <text y="-7" font-size="13" font-weight="bold" fill="#0b1922">A1</text>
+      <text y="21" font-size="25" font-weight="bold" fill="#0b1922">68</text>
+    </g>
+    <circle cx="197" cy="177" r="25" fill="none" stroke="#496174" stroke-dasharray="3 5"/>
+    <text x="22" y="266" text-anchor="start" font-size="16" fill="#b7c9db">Held  70</text>
+    <text x="297" y="266" text-anchor="end" font-size="16" fill="#b7c9db">Free  0</text>
+  </g>
+</svg>
